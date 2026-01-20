@@ -1,0 +1,72 @@
+### prueba 1 listar todos los cursos
+GET http://localhost:8080/api/cursos
+
+### consultar cursos por ID
+GET http://localhost:8080/api/cursos/3
+
+
+### para crear primer curso
+POST http://localhost:8080/api/cursos
+Content-Type: application/json
+
+{
+     
+     "name": "Programacion Basica en Java",
+     "code": "JAVA-001",
+     "description": "Este curso aborda las bases de la programacion desde un enfoque imperactivo...",
+     "initialDate": "2026-01-01",
+     "finalDate": "2026-01-31",
+     "credits":     4
+   
+}
+
+### crear segundo curso
+POST http://localhost:8080/api/cursos
+Content-Type: application/json
+
+{
+     
+     "name": "Programacion Orientada a Objetos en Java",
+     "code": "JAVA-002",
+     "description": "Este curso aborda los pilares de la programacion orientada a objetos en Java...",
+     "initialDate": "2026-02-01",
+     "finalDate": "2026-02-28",
+     "credits":     4
+   
+}
+
+### Actualizar un curso
+PUT  http://localhost:8080/api/cursos/2
+Content-Type: application/json
+
+{
+     
+     "name": "Programacion Orientada a Objetos en Java",
+     "code": "JAVA-001",
+     "description": "Este curso aborda los pilares de la programacion orientada a objetos en Java...",
+     "initialDate": "2026-02-01",
+     "finalDate": "2026-02-28",
+     "credits":     35
+   
+}
+
+### Eliminar un curso
+DELETE   http://localhost:8080/api/cursos/1
+
+
+### Buscar los curos que tienen un texto en especifico
+GET    http://localhost:8080/api/cursos/buscar?nombre=java
+
+### para crear un curso con error
+POST http://localhost:8080/api/cursos
+Content-Type: application/json
+
+{
+     "name": "Programacion Orientada a Objetos en Java",
+     "code": "JAVA-02",
+     "description": "Este curso aborda los pilares de la programacion orientada a objetos en Java...",
+     "initialDate": "2026-02-01",
+     "finalDate": "2026-02-28",
+     "credits":     4
+   
+}

@@ -2,14 +2,47 @@ package com.devsenior.dante.courses_service.model;
 
 import java.time.LocalDate;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+//POJO - Plain Old Java Object
+//JavaBean
+//DTO - Data Transfer Object
+
+
+@Schema(description = "Representa un curso academico")
 public class Course {
     
+    @Schema(description = "Identificador unico generado automaticamente por la base de datos", example = "1")
     private Long id;
+
+    @Schema(description = "Nombre completo del curso", example = "Programacion basica en Java")
+    @NotBlank(message = "El campo name esobligatorio")
     private String name;
+
+
+    
+    @Schema(description = "Codigo unico del curso", example = "Java101")
+    @NotBlank(message = "El campo code esobligatorio")
+    @Size(min = 5, message = "El campo code debe tener minimo 5 caracteres")
+     @Size(max = 10, message = "El campo code debe tener maximo 10 caracteres")
     private String code;
+
     private String description;
+
+    @FutureOrPresent(message = "La fecha inicial no puede ser anterior a la fecha actual")
     private LocalDate initialDate;
+
+    @Future(message = "La fecha final no puede ser posterior a la fecha actual")
     private LocalDate finalDate;
+
+    @Min(value = 1, message = "El campo credits debe tener un valor superor o igual a 1")
+    @Max(value = 5, message = "El campo credits debe tener un valor inferior o igual a 5")
     private Integer credits;
 
     //construtor vazio
